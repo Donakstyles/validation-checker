@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regex Validation Checker</title>
+
+<style>
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg,#1e3c72,#2a5298);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+    }
+
+    .container{
+        background: rgba(255,255,255,0.1);
+        backdrop-filter: blur(10px);
+        padding:30px;
+        border-radius:15px;
+        width:400px;
+        color:white;
+        box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    h2{
+        text-align:center;
+        margin-bottom:20px;
+    }
+
+    input[type="text"]{
+        width:100%;
+        padding:12px;
+        border:none;
+        border-radius:8px;
+        margin-bottom:15px;
+        font-size:16px;
+    }
+
+    .options{
+        margin-bottom:15px;
+    }
+
+    .options label{
+        display:block;
+        margin-bottom:5px;
+        cursor:pointer;
+    }
+
+    button{
+        width:100%;
+        padding:10px;
+        border:none;
+        border-radius:8px;
+        background:#00c6ff;
+        color:white;
+        font-size:16px;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    button:hover{
+        background:#0072ff;
+    }
+
+    .output{
+        margin-top:15px;
+        padding:10px;
+        border-radius:8px;
+        background:rgba(0,0,0,0.3);
+        min-height:40px;
+    }
+
+    .success{
+        color:lightgreen;
+    }
+
+    .error{
+        color:#ff6b6b;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Regex Validation Checker</h2>
+
+    <input type="text" id="userInput" placeholder="Enter text to validate">
+
+    <div class="options">
+        <label><input type="checkbox" id="checkSpace"> Check for Spaces</label>
+        <label><input type="checkbox" id="checkDigits"> Check for Digits</label>
+        <label><input type="checkbox" id="checkAlphaNum"> Check for Digits & Letters Only</label>
+        <label><input type="checkbox" id="checkHyphenUnderscore"> Check for Hyphen (-) & Underscore (_)</label>
+        <label>
+            Check Minimum Length (8)
+            <input type="checkbox" id="checkLength">
+        </label>
+    </div>
+
+    <button onclick="validateInput()">Validate</button>
+
+    <div class="output" id="output"></div>
+</div>
+
+<script>
+
+function validateInput(){
+    let input = document.getElementById("userInput").value;
+    let output = document.getElementById("output");
+    output.innerHTML = "";
+
+    // Regex patterns
+    let spaceRegex = /\s/;
+    let digitRegex = /\d/;
+    let alphaNumRegex = /^[A-Za-z0-9]+$/;
+    let hyphenUnderscoreRegex = /[-_]/;
+    let lengthRegex = /^.{8,}$/;
+
+    // Check Space
+    if(document.getElementById("checkSpace").checked){
+        if(spaceRegex.test(input)){
+            output.innerHTML += "<p class='success'>✔ Contains Space</p>";
+        }else{
+            output.innerHTML += "<p class='error'>✖ No Space Found</p>";
+        }
+    }
+
+    // Check Digits
+    if(document.getElementById("checkDigits").checked){
+        if(digitRegex.test(input)){
+            output.innerHTML += "<p class='success'>✔ Contains Digit</p>";
+        }else{
+            output.innerHTML += "<p class='error'>✖ No Digit Found</p>";
+        }
+    }
+
+    // Check Alphanumeric Only
+    if(document.getElementById("checkAlphaNum").checked){
+        if(alphaNumRegex.test(input)){
+            output.innerHTML += "<p class='success'>✔ Only Letters & Numbers</p>";
+        }else{
+            output.innerHTML += "<p class='error'>✖ Contains Special Characters</p>";
+        }
+    }
+
+    // Check Hyphen & Underscore
+    if(document.getElementById("checkHyphenUnderscore").checked){
+        if(hyphenUnderscoreRegex.test(input)){
+            output.innerHTML += "<p class='success'>✔ Contains Hyphen or Underscore</p>";
+        }else{
+            output.innerHTML += "<p class='error'>✖ No Hyphen or Underscore</p>";
+        }
+    }
+
+    // Check Length
+    if(document.getElementById("checkLength").checked){
+        if(lengthRegex.test(input)){
+            output.innerHTML += "<p class='success'>✔ Minimum 8 Characters</p>";
+        }else{
+            output.innerHTML += "<p class='error'>✖ Less than 8 Characters</p>";
+        }
+    }
+
+    if(output.innerHTML === ""){
+        output.innerHTML = "<p class='error'>Please select at least one validation option.</p>";
+    }
+}
+
+</script>
+
+</body>
+</html>
